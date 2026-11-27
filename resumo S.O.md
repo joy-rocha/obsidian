@@ -76,6 +76,7 @@
 |**Best Fit**|Varre a lista toda e escolhe a menor lacuna suficiente.|Lenta.|Gera "microburacos" inutilizáveis (fragmentação externa extrema).|
 |**Worst Fit**|Varre a lista toda e escolhe a maior lacuna disponível.|Lenta.|Destrói rapidamente os grandes blocos necessários para programas maiores.|
 |**Quick Fit**|Mantém listas encadeadas separadas por tamanhos comuns de lacunas.|Ultra-rápida na alocação.|Desalocar e fundir lacunas vizinhas exige mover nós entre listas, tornando a manutenção cara.|
+**Fui Na Brinquedoteca ruim(Wost) Quick(ar)**
 
 ---
 
@@ -100,8 +101,30 @@ Todas as limitações observadas na alocação contígua (fragmentação externa
 -> A movimentação de páginas individuais entre a RAM e o disco é chamada de **Paginação (_Paging_)**, enquanto o termo _**Swapping**_ tradicional refere-se à troca de **processos inteiros** entre a memória principal e o disco.==
 
 ---
+#### 9. Algoritmos de Substituição de Páginas (Simulação Prática)
 
-### 1. As 3 Formas de Realizar Entrada e Saída (E/S)
+Você já entende o que é um _Page Fault_, mas ainda precisa praticar como o Sistema Operacional escolhe a "página vítima" quando a RAM está cheia:
+
+- **NUR / NRU (Não Usada Recentemente):** Classificação das páginas em 4 categorias com base nos bits \(R\) e \(M\).
+- **FIFO, Segunda Chance e Relógio (_Clock_):** Uso do bit \(R\) em lista circular para dar uma "segunda chance" antes da remoção.
+- **LRU (_Least Recently Used_):** Implementações por hardware usando **contador de 64 bits** ou **matriz \(n \times n\)**.
+- **NFU e Envelhecimento (_Aging_):** Uso de contadores em software com deslocamento de bits à direita para priorizar acessos recentes.
+- **WSClock e Conjunto de Trabalho (_Working Set_):** Conceito de _Thrashing_ (hiperpaginação) e pré-paginação.
+
+#### 10. Segmentação e Paginação + Segmentação
+
+- **Segmentação Pura:** Divisão da memória em espaços de endereçamento independentes baseados na visão do programador (código, dados, pilha, tabela de símbolos).
+- **Tradução:** Uso de pares `(número do segmento, deslocamento)` e checagem na Tabela de Segmentos (base e limite por segmento).
+- **Comparativo Paginação \(\times\) Segmentação:** Diferenças de transparência, tipos de fragmentação e tabelas.
+- **Paginação + Segmentação:** Combinação das duas técnicas (como no MULTICS e arquiteturas x86) para alinhar a modularidade da segmentação com o gerenciamento uniforme da paginação.
+
+#### 11. Cálculo do Tamanho Ótimo de Página
+
+- **Fórmula de Minimização de Desperdício:** Dedução por derivada do tamanho ótimo da página: \[p = \sqrt{2 \cdot s \cdot e}\] _(onde \(s\) é o tamanho médio do processo e \(e\) o tamanho de uma entrada da tabela de páginas)_.
+
+---
+
+### 12. As 3 Formas de Realizar Entrada e Saída (E/S)
 
 - **E/S Programada (_Polling_ / Espera Ociosa):** A CPU executa toda a transferência diretamente e permanece em um laço contínuo checando o registrador de estado do dispositivo. A principal desvantagem é o desperdício de tempo da CPU em espera ocupada.
   
@@ -115,7 +138,7 @@ Todas as limitações observadas na alocação contígua (fragmentação externa
 
 ---
 
-### 2. Detalhamento do DMA (_Direct Memory Access_)
+### 13. Detalhamento do DMA (_Direct Memory Access_)
 
 - **Definição e Funcionamento:** O controlador de DMA assume o barramento do sistema e realiza a transferência diretamente entre o dispositivo e a memória principal. A CPU intervém apenas no início para programar o controlador informando o **endereço de memória**, a **quantidade de bytes** (contador) e a **direção da transferência**.
 - **Arquiteturas:** O sistema pode possuir um controlador DMA específico por dispositivo ou um único controlador DMA genérico compartilhado entre múltiplos periféricos (forma mais comum).
@@ -126,7 +149,7 @@ Todas as limitações observadas na alocação contígua (fragmentação externa
 
 ---
 
-### 3. Comunicação Hardware: Portas vs. E/S Mapeada na Memória
+### 14. Comunicação Hardware: Portas vs. E/S Mapeada na Memória
 
 O Sistema Operacional comunica-se com a **placa controladora do dispositivo** (componente eletrônico) e não diretamente com a parte mecânica do periférico. A comunicação da CPU com os registradores do controlador é dividida em três esquemas:
 
@@ -134,9 +157,11 @@ O Sistema Operacional comunica-se com a **placa controladora do dispositivo** (c
 2. **E/S Mapeada na Memória (_Memory-Mapped I/O_):** Os registradores do controlador aparecem mapeados diretamente em faixas de endereços da memória física. Permite escrever drivers inteiramente em C/C++ e reaproveitar a proteção da paginação, mas exige que a memória cache seja desabilitada para essas páginas específicas.
 3. **Esquema Híbrido:** Os _buffers_ de dados pesados são mapeados na memória RAM, enquanto os registradores de controle permanecem em portas de E/S.
 
+==🟡formas de o processador acessar os registradores: mapeamento por portas (separa um espaço de endereço exclusivo pra ram e outro so pra E/S usando comandos assembly pra acessar), mapeamento na memoria (ecrita e leitura trata os e/s como disositivos comum no sistema), esquema hibrido(usa instruções pra  pouscos dados, e trata como memoria normal pra grandes dados)==
+
 ---
 
-### 4. Camadas do Software de E/S
+### 15. Camadas do Software de E/S
 
 A arquitetura de software de E/S é estruturada em camadas em que a solicitação do usuário desce até o hardware e os erros ou respostas sobem:
 
@@ -160,27 +185,7 @@ A arquitetura de software de E/S é estruturada em camadas em que a solicitaçã
 - **Tratadores de Interrupção (_Interrupt Handlers_):** Rotinas curtas acionadas pelo hardware que salvam o estado dos registradores, confirmam o recebimento ao controlador e desbloqueiam o driver ou processo que aguardava o dado.
 - **Hardware:** O controlador eletrônico e o dispositivo periférico propriamente dito.
 
----
-
-#### 1. Algoritmos de Substituição de Páginas (Simulação Prática)
-
-Você já entende o que é um _Page Fault_, mas ainda precisa praticar como o Sistema Operacional escolhe a "página vítima" quando a RAM está cheia:
-
-- **NUR / NRU (Não Usada Recentemente):** Classificação das páginas em 4 categorias com base nos bits \(R\) e \(M\).
-- **FIFO, Segunda Chance e Relógio (_Clock_):** Uso do bit \(R\) em lista circular para dar uma "segunda chance" antes da remoção.
-- **LRU (_Least Recently Used_):** Implementações por hardware usando **contador de 64 bits** ou **matriz \(n \times n\)**.
-- **NFU e Envelhecimento (_Aging_):** Uso de contadores em software com deslocamento de bits à direita para priorizar acessos recentes.
-- **WSClock e Conjunto de Trabalho (_Working Set_):** Conceito de _Thrashing_ (hiperpaginação) e pré-paginação.
-
-#### 2. Segmentação e Paginação + Segmentação
-
-- **Segmentação Pura:** Divisão da memória em espaços de endereçamento independentes baseados na visão do programador (código, dados, pilha, tabela de símbolos).
-- **Tradução:** Uso de pares `(número do segmento, deslocamento)` e checagem na Tabela de Segmentos (base e limite por segmento).
-- **Comparativo Paginação \(\times\) Segmentação:** Diferenças de transparência, tipos de fragmentação e tabelas.
-- **Paginação + Segmentação:** Combinação das duas técnicas (como no MULTICS e arquiteturas x86) para alinhar a modularidade da segmentação com o gerenciamento uniforme da paginação.
-
-#### 3. Cálculo do Tamanho Ótimo de Página
-
-- **Fórmula de Minimização de Desperdício:** Dedução por derivada do tamanho ótimo da página: \[p = \sqrt{2 \cdot s \cdot e}\] _(onde \(s\) é o tamanho médio do processo e \(e\) o tamanho de uma entrada da tabela de páginas)_.
+==🟡vantagem da hierarquia é modularização facilitando a manutenção==
 
 ---
+

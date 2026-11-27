@@ -8,20 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "ba4cf6392e92d8e3",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/S.O./unidade03/Softwares de E S.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Softwares de E S"
-            }
-          },
-          {
             "id": "95b66ea099859077",
             "type": "leaf",
             "state": {
@@ -33,6 +19,20 @@
               },
               "icon": "lucide-file",
               "title": "Exercicios"
+            }
+          },
+          {
+            "id": "4a38e11ca3de9573",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "resumo S.O.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "resumo S.O"
             }
           }
         ],
@@ -215,8 +215,13 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "da28f35e30637da8",
+  "active": "4a38e11ca3de9573",
   "lastOpenFiles": [
+    "geral/S.O./unidade03/Exercicios.md",
+    "projeto - NO3.md",
+    "resumo S.O.md",
+    "geral/S.O./unidade03/Softwares de E S.md",
+    "geral/TrioLink/Nó 3 - Joyce/Mão na Massa.md",
     "geral/S.O./unidade03/Apostila_Gerenciamento_de_Memoria.html.pdf",
     "file:/home/joycinha/Músicas/TRIO_LINK/TrioLink/no3/painel-fusion/LEIA-ME.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/dasboard.md",
@@ -228,17 +233,13 @@
     "geral/TrioLink/Nó 3 - Joyce/codigos/MakeFile.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/inc.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/src.md",
-    "geral/TrioLink/Nó 3 - Joyce/Mão na Massa.md",
     "geral/TrioLink/Nó 3 - Joyce/Desafio.md",
     "geral/OUTROS/COMANDOS GIT.md",
-    "resumo S.O.md",
     "geral/S.O./unidade03/Segmentação.md",
-    "geral/S.O./unidade03/Softwares de E S.md",
     "geral/S.O./unidade03/Memória virtual e Paginação.md",
     "geral/S.O./unidade03/Roteiro 01.md",
     "geral/S.O./unidade03/importante.md",
     "geral/S.O./unidade03/Gerência de Memória.md",
-    "geral/S.O./unidade03/Exercicios.md",
     "geral/S.O./unidade03/DMA - Acesso Direto à Memória.md",
     "geral/S.O./unidade03/Alocação de memória.md",
     "geral/S.O./unidade03/Algoritmos de substituição de páginas.md",

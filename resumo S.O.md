@@ -104,7 +104,13 @@ Todas as limitações observadas na alocação contígua (fragmentação externa
 ### 1. As 3 Formas de Realizar Entrada e Saída (E/S)
 
 - **E/S Programada (_Polling_ / Espera Ociosa):** A CPU executa toda a transferência diretamente e permanece em um laço contínuo checando o registrador de estado do dispositivo. A principal desvantagem é o desperdício de tempo da CPU em espera ocupada.
+  
+  ==🔴custoso pois a cada tranferência é feita uma checagem no loop, ocupando tempo de CPU==
+
 - **E/S Orientada à Interrupção:** A CPU envia o comando ao dispositivo e coloca o processo em estado bloqueado. Quando o hardware conclui a operação de 1 byte ou caractere, ele emite uma interrupção para que o SO execute a rotina de atendimento e envie o próximo dado. O problema é que, em transferências grandes, a ocorrência de uma interrupção a cada caractere gera um alto custo de processamento.
+
+==🔴 ==
+
 - **E/S utilizando DMA (_Direct Memory Access_):** Um controlador de hardware dedicado realiza a cópia direta de blocos inteiros de dados entre o periférico e a RAM sem a intervenção da CPU. A CPU é notificada por **uma única interrupção** apenas ao final da transferência completa do bloco. A desvantagem é a necessidade de um componente de hardware adicional no sistema.
 
 ---

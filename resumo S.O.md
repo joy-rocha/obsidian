@@ -1,4 +1,47 @@
 
+# Gerenciador de memória
+- **Alocação e desalocação**: reserva ou libera memória na RAM
+- **Controle e mapeamento**: registra em tempo real quais partes da memória estão ocupadas ou livres
+- **Proteção e isolamento**: garante que um processo não invada o espaço de memória reservado de outro ou do próprio kernel
+- **Gerenciamento de troca**: controla a movimentação de dados entre a RAM e a memória seundária (HS/SSD)
+
+**-> Por que alocar o S.O no começo ou no final da memória interfere no desempenho do sistema**
+Porquê se o programa for ler em sequência ele vai ter que percorrer menos ou mais pra acessar e isso varia o tempo e esforço 
+
+---
+# Monoprogramação
+
+> É um tipo de sistema utilizado antigamente em que **um único programa é executado por vez na máquina, tendo todos os recursos exclusivos e livres para o processo da vez durante seu uso**
+
+*VANTAGEM*:
+- simplicidade
+- segurança
+
+*DESVANTAGEM:*
+- espera ociosa da CPU
+- gargalo da E/S
+- lentidão
+
+*OU SEJA:*
+Esse sistema é bem simples de ser implementado e não precisa de mecanismos complexos de sincronização ou proteção de memória já que um processo roda por vez. Mas devido a isso a CPU costuma ficar ociosa quando o processo ta usando outro recurso pois ela fica parada, também temos o gargalo da E/S que 'trava' o sistema durante uma leitura já que cada coisa 'feita por vez, gerando lentidão.
+
+---
+
+# Multiprogramação
+
+> Tipo de sistema onde vários processos estão em estado de execução ao mesmo tempo, a ideia central é manter a CPU e os periféricos ocupados todo o tempo por meio de compartilhamento de recursos a fim de gerar a impressão de simultaniedade no sistema.
+
+*VANTAGEM:*
+- velocidade 
+- alta utilização da CPU
+- compartilhamento eficiente de recursos
+
+*DESVANTAGEM:*
+- complexidade alta do sistema 
+- necessita de proteção de memória
+- fragmentação
+- problemas de concorrência
+
 ---
 
 ### 1. Organização do Mapa de Memória do Processo
@@ -36,6 +79,7 @@
 
 ==🟢nenhum processo possui uma partição própria que só ele pode acessar, mas sim um intervalo disponível onde ele pode ser alocado dentro de qualquer partição dele. Quando o processo é carregado ou volta de um _swap_, o Sistema Operacional pode alocá-lo em qualquer partição ou lacuna livre da memória física, bastando atualizar o **registrador base** com o novo endereço inicial==
  ==$$\text{Endereço Lógico } (x) < \text{Registrador Limite}$$
+ ==== ==🟢o registrador base armazena o ENDEREÇO e o registrador limite armazena o tamanho (comprimento) do processo==
 
 ---
 ### 5. Swapping e Inviabilidade da Compactação Constante
@@ -64,6 +108,20 @@
 
 - **Fusão de Lacunas (_Coalescing_):** Ao liberar um processo (`mem_libera`), a nova lacuna criada deve ser fundida obrigatoriamente com vizinhos livres imediatos (à esquerda, à direita ou ambos) para evitar que a lista fique repleta de nós fragmentados.
 ==🟢lacuninhas  adjacentes viram uma lacunona==
+
+# mapa de bit
+==🟢pra termos o resultado certo termos que converter em BYTES, ou seja tem que dividir por 8==
+ $$N = \text{Memória Total} / \text{Unidade}$$
+ 
+ resulta no **número de BITS**12. Para responder o espaço gasto em Bytes na RAM, é **obrigatório dividir** $N$ **por 8** ($\text{Bytes} = N / 8$)
+
+### PARA CONVERTER
+==🟢basta dividir por 100 para aumentar a unidade, ou multiplicar por 100 pra diminuir==
+- **Byte** (unidade base)
+- **Kilo (k)** — 10³ (1.000)
+- **Mega (M)** — 10⁶ (1 milhão)
+- **Giga (G)** — 10⁹ (1 bilhão)
+- **Tera (T)** — 10¹² (1 trilhão)
 
 ---
 
@@ -118,9 +176,21 @@ Você já entende o que é um _Page Fault_, mas ainda precisa praticar como o Si
 - **Comparativo Paginação \(\times\) Segmentação:** Diferenças de transparência, tipos de fragmentação e tabelas.
 - **Paginação + Segmentação:** Combinação das duas técnicas (como no MULTICS e arquiteturas x86) para alinhar a modularidade da segmentação com o gerenciamento uniforme da paginação.
 
+==🟢paginação partições de tamanhos fixos, uso geral. Já a segmentação possui partições de tamanhos variáveis, uso específico==
+
+---
+# Técnica de gerenciamento de memória
+- segmentação e paginação
+
+## Tamanho de páginas
+$$n*p/2$$
+n = segmentos na memória, p páginas de bytes. O resultado desperdício de fragmentação interna
+
+---
 #### 11. Cálculo do Tamanho Ótimo de Página
 
-- **Fórmula de Minimização de Desperdício:** Dedução por derivada do tamanho ótimo da página: \[p = \sqrt{2 \cdot s \cdot e}\] _(onde \(s\) é o tamanho médio do processo e \(e\) o tamanho de uma entrada da tabela de páginas)_.
+- **Fórmula de Minimização de Desperdício:** Dedução por derivada do tamanho ótimo da página:  $p = \sqrt{2 \cdot s \cdot e}$  (onde \(s\) é o tamanho médio do processo e \(e\) o tamanho de uma entrada da tabela de páginas)_.
+
 
 ---
 
@@ -132,7 +202,6 @@ Você já entende o que é um _Page Fault_, mas ainda precisa praticar como o Si
 
 - **E/S Orientada à Interrupção:** A CPU envia o comando ao dispositivo e coloca o processo em estado bloqueado. Quando o hardware conclui a operação de 1 byte ou caractere, ele emite uma interrupção para que o SO execute a rotina de atendimento e envie o próximo dado. O problema é que, em transferências grandes, a ocorrência de uma interrupção a cada caractere gera um alto custo de processamento.
 
-==🔴 ==
 
 - **E/S utilizando DMA (_Direct Memory Access_):** Um controlador de hardware dedicado realiza a cópia direta de blocos inteiros de dados entre o periférico e a RAM sem a intervenção da CPU. A CPU é notificada por **uma única interrupção** apenas ao final da transferência completa do bloco. A desvantagem é a necessidade de um componente de hardware adicional no sistema.
 
@@ -189,3 +258,103 @@ A arquitetura de software de E/S é estruturada em camadas em que a solicitaçã
 
 ---
 
+Com base em todo o material do seu caderno, realizei um mapeamento completo de **todos os pontos complexos, detalhes técnicos avançados e pegadinhas clássicas de prova** que o professor pode cobrar. 
+
+Também incluí detalhadamente **os tópicos que faltavam fechar no seu estudo** (como os Algoritmos de Substituição avançados, a Segmentação e os cálculos de otimização) para que você vá 100% preparada!
+
+---
+
+### 🚨 1. As Grandes Pegadinhas de Gerência de Memória & MMU
+
+#### Pegadinha 1: O Registrador Limite guarda o TAMANHO, não o Endereço Final
+* **O Erro Comum:** Achar que o registrador limite guarda o endereço físico final da partição.
+* **A Regra de Prova:** O registrador limite guarda o **tamanho (comprimento)** do processo. 
+  * A verificação de proteção da MMU é: **\\(\text{Endereço Lógico } (x) < \text{Limite}\\)**.
+  * A tradução do endereço físico é: **\\(\text{Endereço Físico} = \text{Base} + x\\)**.
+  * *Se \\(x \ge \text{Limite}\\), ocorre um Trap/Segmentation Fault imediato.*
+
+#### Pegadinha 2: First Fit em Lista Ordenada por Tamanho
+* **A Pegadinha:** O professor pergunta como o algoritmo *First Fit* se comporta se a lista encadeada de lacunas estiver ordenada por tamanho (do menor para o maior).
+* **A Resposta:** Se a lista estiver ordenada por tamanho, o **First Fit passa a agir de forma idêntica ao Best Fit**, pois a primeira lacuna suficiente que ele encontrar no início da lista será, por definição, a menor lacuna possível!
+
+#### Pegadinha 3: Unidades do Mapa de Bits (Bits vs. Bytes)
+* **O Erro Comum:** Fazer o cálculo do tamanho do bitmap \\(\text{Bitmap} = N / \text{unidade}\\) e esquecer de converter bits em Bytes.
+* **A Regra de Prova:** A fórmula \\(N = \text{Memória Total} / \text{Unidade}\\) resulta no **número de BITS**. Para responder o espaço gasto em Bytes na RAM, é **obrigatório dividir \\(N\\) por 8** (\\(\text{Bytes} = N / 8\\)).
+
+#### Pegadinha 4: O Deslocamento (*Offset*) NUNCA Muda
+* **A Regra de Ouro:** Na tradução de endereços virtuais para físicos via MMU, o **deslocamento (\\(d\\)) permanece exatamente idêntico**. Apenas o número da página virtual (\\(p\\)) é trocado pelo número da moldura física (\\(f\\)).
+
+---
+
+### 🧩 2. O que FALTAVA no seu Estudo (Detalhamento Completo)
+
+#### A. Algoritmos de Substituição de Páginas (Questões 15 a 20 da `Lista.pdf`)
+
+Quando ocorre um *Page Fault* e a RAM está cheia, o SO precisa escolher uma "página vítima" para sair. Veja como cada algoritmo funciona na prática e os detalhes de prova:
+
+1. **Anomalia de Belady (Pegadinha clássica do FIFO):**
+   * **O Fenômeno:** No algoritmo FIFO, aumentar o número de molduras de página na RAM pode **AUMENTAR** o número de *Page Faults* para a mesma sequência de acessos.
+   * **No LRU e no Ótimo:** A Anomalia de Belady **NUNCA ocorre** no LRU ou no Ótimo, pois eles pertencem à classe dos chamados *algoritmos de pilha*.
+
+2. **NUR / NRU (Não Usada Recentemente) — O mistério da Classe 1:**
+   * O NUR divide as páginas em 4 classes usando os bits de Referência (\\(R\\)) e Modificação (\\(M\\)):
+     * **Classe 0:** \\(R=0, M=0\\) *(Melhor vítima para sair)*
+     * **Classe 1:** \\(R=0, M=1\\) *(Não referenciada, mas modificada)*
+     * **Classe 2:** \\(R=1, M=0\\)
+     * **Classe 3:** \\(R=1, M=1\\) *(Pior vítima)*
+   * **A Pegadinha de Prova (Questão 17 da Lista):** *"Como uma página pode estar na Classe 1 (\\(R=0, M=1\\)), se toda escrita (\\(M=1\\)) obrigatoriamente também é um acesso (\\(R=1\\))?"*
+   * **Resposta de Prova:** O bit de referência (\\(R\\)) é **zerado periodicamente** pelas interrupções do relógio do sistema. Se a página foi modificada no passado (\\(M=1\\)), mas não foi acessada no último intervalo de tempo, o relógio zera seu bit \\(R\\) (\\(R=0\\)), jogando-a para a Classe 1.
+
+3. **LRU com Matriz \\(n \times n\\) em Hardware (Questão de Prova):**
+   * Para \\(n\\) molduras, mantém-se uma matriz \\(n \times n\\) inicializada em 0.
+   * **Regra:** Quando a página \\(K\\) é acessada, toda a **linha \\(K\\) vira 1** e depois toda a **coluna \\(K\\) vira 0**.
+   * **Como escolher a vítima?** A página cuja linha tiver o **menor valor binário** (ou mais zeros) é a menos recentemente usada.
+
+4. **NFU vs. Envelhecimento (*Aging*):**
+   * **NFU (Não Frequentemente Usada):** Usa um contador de software que apenas soma acessos. *Problema:* nunca esquece o passado. Páginas muito usadas no início do programa ficam presas na RAM para sempre.
+   * **Envelhecimento (*Aging*):** Corrige o NFU. A cada tique de relógio, o contador é **deslocado 1 bit para a direita** e o bit \\(R\\) entra pelo bit mais significativo (esquerda - MSB).
+   * **Limitação do Aging (Questão 19 da Lista):** Se os contadores tiverem tamanho fixo (ex: 8 bits), após 8 tiques sem acesso, páginas com passados diferentes ficam com o contador igual a `00000000`. Além disso, o *aging* não consegue distinguir a ordem dos acessos dentro de um mesmo tique de relógio.
+
+5. **WSClock (Clock baseado no Conjunto de Trabalho):**
+   * Avalia as páginas em um anel circular com limite de tempo virtual \\(\tau\\).
+   * Se \\(R=1\\): zera \\(R\\), atualiza o instante do último uso e avança o ponteiro.
+   * Se \\(R=0\\) e \\(\text{Idade} > \tau\\): se a página estiver **limpa (\\(M=0\\))**, ela é **substituída imediatamente**. Se estiver **suja (\\(M=1\\))**, o SO agenda a gravação no disco e continua girando o ponteiro para encontrar uma limpa.
+
+---
+
+#### B. Segmentação Pura vs. Paginação (Questão 23 e 24 da `Lista.pdf`)
+
+| Critério | Paginação | Segmentação |
+| :--- | :--- | :--- |
+| **Visão do Programador** | Transparente (o programador não sabe que existe). | Consciente (o programa é dividido em código, dados, pilha, etc.). |
+| **Espaços de Endereçamento** | Único e linear. | Múltiplos espaços independentes. |
+| **Tamanho dos Blocos** | Fixo (potências de 2, como 4 KB). | Variável (cresce e encolhe dinamicamente). |
+| **Fragmentação** | Apenas **Interna** (na última página). | Apenas **Externa** (buracos livres entre segmentos). |
+| **Formato do Endereço** | \\((p, d)\\) — Deslocamento fixo pelo hardware. | \\((s, d)\\) — Par `(Número do Segmento, Deslocamento)`. |
+
+* **Tradução em Segmentação Pura (Questão 23 da Lista):**
+  * A Tabela de Segmentos possui **Base** e **Limite** para cada segmento.
+  * **Passo 1 (Proteção):** Checa se \\(\text{Deslocamento } d < \text{Limite do Segmento}\\). Se \\(d \ge \text{Limite}\\), gera **Erro de Segmentação (*Segmentation Fault*)**.
+  * **Passo 2 (Endereço Físico):** \\(\text{Endereço Físico} = \text{Base do Segmento} + d\\).
+
+---
+#### C. Dedução do Tamanho Ótimo de Página (Questão 22 da `Lista.pdf`)
+
+O professor cobra a dedução do tamanho ótimo de página ($p$) ponderando a **tabela de páginas** e a **fragmentação interna**39more_horiz:
+
+- **Custo Ocupado pela Tabela:** $(s \cdot e) / p$ _(onde_ $s$ _é o tamanho do processo e_ $e$ _o tamanho de uma entrada PTE)_39more_horiz.
+- **Custo por Fragmentação Interna:** $p / 2$ _(em média metade da última página fica vazia)_35more_horiz.
+- **Equação de Custo Total:** $C(p) = \frac{s \cdot e}{p} + \frac{p}{2}$39.
+- **Dedução via Derivada:** Derivando em relação a $p$ e igualando a zero40: $$\frac{dC}{dp} = -\frac{s \cdot e}{p^2} + \frac{1}{2} = 0 \implies \frac{s \cdot e}{p^2} = \frac{1}{2} \implies p^2 = 2 \cdot s \cdot e$$ $$\mathbf{p = \sqrt{2 \cdot s \cdot e}}$$
+---
+
+### ⚡ 3. Pegadinhas Clássicas de Entrada/Saída (E/S) e DMA
+
+1. **E/S Mapeada na Memória necessita Desabilitar Cache:**
+   * Ao usar *Memory-Mapped I/O*, a leitura deve vir do registrador em tempo real do hardware, e não da memória Cache da CPU. Por isso, o **bit PCD (Cache Disable)** da PTE deve ser marcado como 1!
+2. **Transferir 1 Byte via DMA NÃO compensa:**
+   * O custo da CPU para programar os registradores do controlador DMA (endereço, contador e comando) consome mais tempo do que a CPU simplesmente copiar esse único byte diretamente.
+3. **Páginas do Buffer de DMA precisam ser FIXADAS (*Pinned*) na RAM:**
+   * Como o controlador DMA transfere usando **endereços físicos**, o Sistema Operacional deve "travar" as páginas do *buffer* na RAM. Se ocorresse um *Page Fault* ou *swapping* durante a transferência, o DMA escreveria dados do periférico em cima da memória de outro processo!
+
+---

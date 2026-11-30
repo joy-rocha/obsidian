@@ -76,7 +76,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -255,11 +255,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "c4eefe447d920db2",
+  "active": "b545198d8667c942",
   "lastOpenFiles": [
     "questões SO.md",
-    "resumo S.O.md",
     "Excalidraw/sistemas operacionais.md",
+    "resumo S.O.md",
     "geral/S.O./unidade03/Gerência de Memória.md",
     "geral/S.O./unidade03/DMA - Acesso Direto à Memória.md",
     "geral/S.O./unidade03/Algoritmos de substituição de páginas.md",

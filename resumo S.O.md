@@ -11,19 +11,12 @@ Porquê se o programa for ler em sequência ele vai ter que percorrer menos ou m
 ---
 # Monoprogramação
 
-> É um tipo de sistema utilizado antigamente em que **um único programa é executado por vez na máquina, tendo todos os recursos exclusivos e livres para o processo da vez durante seu uso**
+>**um único programa é executado por vez na máquina, tendo todos os recursos exclusivos e livres para o processo da vez durante seu uso**
 
-*VANTAGEM*:
-- simplicidade
-- segurança
+*VANTAGEM*: simplicidade, segurança
+*DESVANTAGEM:* espera ociosa da CPU, gargalo da E/S, lentidão
 
-*DESVANTAGEM:*
-- espera ociosa da CPU
-- gargalo da E/S
-- lentidão
-
-*OU SEJA:*
-Esse sistema é bem simples de ser implementado e não precisa de mecanismos complexos de sincronização ou proteção de memória já que um processo roda por vez. Mas devido a isso a CPU costuma ficar ociosa quando o processo ta usando outro recurso pois ela fica parada, também temos o gargalo da E/S que 'trava' o sistema durante uma leitura já que cada coisa 'feita por vez, gerando lentidão.
+==🟢Esse sistema é bem simples de ser implementado e não precisa de mecanismos complexos de sincronização ou proteção de memória já que um processo roda por vez. Mas devido a isso a CPU costuma ficar ociosa quando o processo ta usando outro recurso pois ela fica parada, também temos o gargalo da E/S que 'trava' o sistema durante uma leitura já que cada coisa 'feita por vez, gerando lentidão.
 
 ---
 
@@ -31,16 +24,9 @@ Esse sistema é bem simples de ser implementado e não precisa de mecanismos com
 
 > Tipo de sistema onde vários processos estão em estado de execução ao mesmo tempo, a ideia central é manter a CPU e os periféricos ocupados todo o tempo por meio de compartilhamento de recursos a fim de gerar a impressão de simultaniedade no sistema.
 
-*VANTAGEM:*
-- velocidade 
-- alta utilização da CPU
-- compartilhamento eficiente de recursos
+*VANTAGEM:* velocidade, alta utilização da CPU, compartilhamento eficiente de recursos
 
-*DESVANTAGEM:*
-- complexidade alta do sistema 
-- necessita de proteção de memória
-- fragmentação
-- problemas de concorrência
+*DESVANTAGEM:* complexidade alta do sistema, necessita de proteção de memória, fragmentação, problemas de concorrência
 
 ---
 
@@ -158,6 +144,9 @@ Todas as limitações observadas na alocação contígua (fragmentação externa
 -> A **MMU (_Memory Management Unit_)** pega o endereço virtual \((p \mid d)\), consulta a Tabela de Páginas, substitui o número da página virtual \(p\) pela moldura física \(f\) e **mantém o deslocamento \(d\) intacto** para formar o endereço físico final na RAM
 -> A movimentação de páginas individuais entre a RAM e o disco é chamada de **Paginação (_Paging_)**, enquanto o termo _**Swapping**_ tradicional refere-se à troca de **processos inteiros** entre a memória principal e o disco.==
 
+# MMU 
+é um hardware que faz a conversão entre endereços lógicos e físicos. A CPU fornece uma solicitação com endereço Lógico o MMU traduz e pega na memória com endereço físico, dps a cpu recebe o dado. A MMU só traduz na **ida** (de Lógico para Físico). Na **volta**, o que chega para a CPU é o próprio **conteúdo do dado** (byte/palavra) que o programa pediu para ler.
+
 ---
 #### 9. Algoritmos de Substituição de Páginas (Simulação Prática)
 
@@ -168,6 +157,75 @@ Você já entende o que é um _Page Fault_, mas ainda precisa praticar como o Si
 - **LRU (_Least Recently Used_):** Implementações por hardware usando **contador de 64 bits** ou **matriz \(n \times n\)**.
 - **NFU e Envelhecimento (_Aging_):** Uso de contadores em software com deslocamento de bits à direita para priorizar acessos recentes.
 - **WSClock e Conjunto de Trabalho (_Working Set_):** Conceito de _Thrashing_ (hiperpaginação) e pré-paginação.
+
+---
+### algoritmos de substituição de página
+==🟢servem para poder identificar melhor qual página vai ser trocada da memória para que o swapping seja feito.
+
+- ​Substituição de página (paginação sob demanda): escolhe uma página específica para sair da RAM e abrir espaço para outra página.
+- ​Swapping (troca de processos): tradicionalmente tira um processo inteiro da memória para o disco e traz outro.
+
+#### Algoritmos no geral 
+- tem o FIFO que descarta a página mais antiga na memória, sem considerar o uso. 
+- O LRU remove a que não é acessada há mais tempo. 
+- Já o Segundas Chances e o Relógio dão uma sobrevida às páginas usando bits de referência antes de substituí-las.
+
+#### Algoritmo Ótimo:
+>Ele funciona olhando para o futuro: quando precisa escolher uma vítima, ele descarta a página que vai demorar mais tempo para ser acessada novamente. Como o sistema não consegue prever o futuro, ele é impossível de implementar na prática, servindo apenas como um referencial teórico para medir a eficiência dos outros algoritmos.
+#### FIFO
+>Substitui a primeira a entrar sem considerar usabilidade ou etc.
+>
+No algoritmo FIFO, aumentar o número de molduras de página na RAM pode, surpreendentemente, **aumentar o número de faltas de página** para certas sequências de acesso. Essa anomalia **não ocorre** no LRU nem no Algoritmo Ótimo.
+---
+#### LRU
+> Ele pega a que não foi acessada a mais tempo e retira, podendo operar em 2 modos.
+> É necessário o apoio de hardware dedicado pois se não tivesse a cpu iria passar mais tempo atualizando os estados de **instrução/acesso à memória** que a CPU faz do que executando programas de fato 
+
+  - Por **contador**: o hardware dedicado possui um registrador contador de 64 bits é incrementado a cada transferência e  o valor atual de $C$ é copiado para a entrada da tabela de páginas (PTE) na pagina transferida, a página com o menor valor é a mais antiga. Na falta de página, remove-se a que possui o menor valor de $C$
+
+-  Por **matriz**: o hardware armazena uma matriz quadrada zerada e a cada **instrução/acesso à memória** que a CPU faz , quando a pagina k é acessada a linha k correspondente na matriz é preenchida com 1 e depois toda a coluna k correspondente é zerada. A linha com o menor valor binário é a mais antiga.
+
+- Por **lista/pilha**: é um conceito teórico que seria colocar cada **instrução/acesso à memória** que a CPU faz, no topo de uma lista, assim a sua ultima posição seria a menos usada, porém trabalhar com lista é extremamente lento e manter a lista ordenada demanda reorganização dos ponteiros a cada instrução, tornando inviável esta aplicação
+####  NFU (_Not Frequently Used_) e o Algoritmo do Envelhecimento (_Aging_)
+Quando não há hardware para o LRU, usam-se aproximações por software:
+
+==🟢o NFU tínhamos um contador em software para cada página que pega o valor do bit R e pro contador (contador = contador+R). Mas o NFU nunca esquece o passado um programa que uma vez foi muito usado e já não é mais continua com o valor alto
+
+==🟢no Envelhecimento tbm temos um contador binário que quando uma pagina é acessada entra um bit setado 1 na esquerda. E independente o acesso a cada tique do relógio se desloca todos os bits uma casa pra direita, isso em TODAS as páginas. Reduzindo o peso de acessos antigos.
+
+---
+#### Algoritmo de Segunda chance : (fifo + bit de referência)
+>funciona como um fifo mas antes de retirar a pagina é feita uma verificação no bit R (bit de referência). Se R=0 ele substitui, se R=1 ele é zerado e o algoritmo continua
+#### Algoritmo do relógio: (lista circular)
+- ponteiro e bit de referência 
+- R=0 substitui, R=1 o relógio muda o ponteiro pro próximo
+
+---
+#### 1. NUR / NRU (Não Usada Recentemente)
+
+O algoritmo NUR divide as páginas presentes na memória em **4 classes** combinando os bits de Referência (\(R\)) e Modificação (\(M\)):
+
+- **Classe 0 (\(R=0, M=0\)):** Não referenciada, não modificada _(Melhor vítima para remover)_.
+- **Classe 1 (\(R=0, M=1\)):** Não referenciada, mas modificada _(Ocorre porque o bit \(R\) é zerado periodicamente pelo relógio do sistema)_.
+- **Classe 2 (\(R=1, M=0\)):** Referenciada, mas não modificada.
+- **Classe 3 (\(R=1, M=1\)):** Referenciada e modificada _(Pior vítima)_.
+
+> **Regra do NUR:** Na falta de página, o SO remove uma página qualquer da menor classe não vazia.
+
+
+---
+==🔴VER TESSE ASSUNTO ABAIXO AUQII==
+#### 4. Conjunto de Trabalho (_Working Set_) e WSClock
+
+Baseiam-se no princípio da **localidade de referência** (processos acessam um conjunto restrito de páginas em cada fase):
+
+- **Conjunto de Trabalho:** O conjunto de páginas que o processo efetivamente utilizou na sua janela de tempo recente \(\tau\).
+- **WSClock:** Organiza as páginas em anel circular igual ao Relógio, mas inspeciona também o tempo do último uso e o bit de modificação (\(M\)):
+    - **Se \(R=1\):** Zera \(R\), atualiza o instante do último uso e avança o ponteiro.
+    - **Se \(R=0\) e a idade for maior que \(\tau\):** Se a página estiver **limpa (\(M=0\))**, ela é **substituída imediatamente**. Se estiver **suja (\(M=1\))**, o SO agenda a gravação no disco e avança o ponteiro.
+
+
+---
 
 #### 10. Segmentação e Paginação + Segmentação
 
@@ -356,5 +414,121 @@ O professor cobra a dedução do tamanho ótimo de página ($p$) ponderando a **
    * O custo da CPU para programar os registradores do controlador DMA (endereço, contador e comando) consome mais tempo do que a CPU simplesmente copiar esse único byte diretamente.
 3. **Páginas do Buffer de DMA precisam ser FIXADAS (*Pinned*) na RAM:**
    * Como o controlador DMA transfere usando **endereços físicos**, o Sistema Operacional deve "travar" as páginas do *buffer* na RAM. Se ocorresse um *Page Fault* ou *swapping* durante a transferência, o DMA escreveria dados do periférico em cima da memória de outro processo!
+
+---
+
+# Matemática dos SO
+
+### 1. Modelo Probabilístico de Multiprogramação (Utilização da CPU)
+
+- **Fórmula:** $$\text{Utilização da CPU} = 1 - p^n$$
+- **Significado das Variáveis:**
+    - \(p\): fração de tempo que um processo passa esperando por operações de Entrada/Saída (E/S).
+    - \(n\): grau de multiprogramação (quantidade de processos mantidos simultaneamente na RAM).
+    - \(p^n\): probabilidade de **todos** os \(n\) processos estarem bloqueados em E/S ao mesmo tempo.
+- **Para que serve:** Calcular a porcentagem do tempo em que a CPU está trabalhando de fato, em função do número de processos na memória.
+- **Quando usar:**
+    - Quando a questão perguntar a **ocupação/utilização da CPU** dado um número \(n\) de processos e a taxa de E/S \(p\).
+    - Quando perguntar **quantos processos (n) são necessários** para atingir uma meta de utilização da CPU (ex: 95%).
+    - _Dica de Prova:_ Para isolar \(n\), aplique logaritmo nos dois lados: 
+     $$(p^n \le 1 - \text{Utilização} \implies n \ge \frac{\log(1 - \text{Utilização})}{\log(p)}$$
+
+---
+
+### 2. Relocação Dinâmica e Proteção (MMU com Registradores Base e Limite)
+
+- **Passo 1 — Checagem de Proteção (Hardware):** $$\text{Endereço Lógico } (x) < \text{Registrador Limite}$$ (Se $(x \ge \text{Limite}$), a MMU bloqueia o acesso e dispara um **Trap / Segmentation Fault**)
+
+- **Passo 2 — Tradução do Endereço Físico:**
+$$\text{Endereço Físico} = \text{Registrador Base} + \text{Endereço Lógico } (x)$$
+
+- **Significado das Variáveis:**
+    - Base: endereço físico inicial da partição na RAM.
+    - Limite: **tamanho total** reservado para o processo na memória.
+- **Para que serve:** Mapear os endereços virtuais (que começam em \(0\)) nos endereços físicos reais da RAM e evitar que um processo invada a área de outro.
+- **Quando usar:**
+    - Em exercícios que dão um par Base, Limite e uma lista de endereços gerados pela CPU, pedindo para identificar quais passam e quais causam violação de memória (_Trap_).
+
+---
+
+### 3. Gerência de Espaço Livre — Tamanho do Mapa de Bits (_Bitmap_)
+
+- **Fórmula 1 (Número de Bits do Mapa):** $$N = \frac{\text{Tamanho Total da Memória}}{\text{Tamanho da Unidade de Alocação}} = bits$$
+- **Fórmula 2 (Tamanho do Bitmap em Bytes):** $$\text{Tamanho em Bytes} = \frac{N}{8}$$
+- **Para que serve:** Calcular o _overhead_ (desperdício) de memória gasto para armazenar a estrutura do mapa de bits.
+- **Quando usar:**
+    - Questões que dão a capacidade total da RAM (ex: (64MB) e o tamanho do bloco/unidade de alocação (ex: (4KB}) ou (64bytes) e pedem o espaço que o mapa ocupará na RAM.
+    - _⚠️ Pegadinha de Prova:_ O resultado de \(N\) é em **bits**; nunca esqueça de **dividir por 8** para responder em **Bytes**!
+
+---
+
+### 4. Tradução de Endereço em Paginação (MMU)
+
+O endereço virtual é dividido em $$\text{Número da Página Virtual } (p) \mid \text{Deslocamento / Offset } (d)$$
+#### A. Método Decimal (Divisão Inteira e Resto):
+
+- **Página Virtual (p):** $p = \lfloor \text{Endereço Virtual} / \text{Tamanho da Página} \rfloor$
+- **Deslocamento (d):** $$d = \text{Endereço Virtual} \pmod{\text{Tamanho da Página}}$$
+- **Endereço Físico Final:** $$\text{Endereço Físico} = (f \times \text{Tamanho da Página}) + d$$ 
+- (onde \(f\) é a moldura física encontrada na Tabela de Páginas para a página \(p\))_.
+
+#### B. Método Binário (Substituição de Bits):
+
+- **Bits do Offset (\(d\)):** $$k = \log_2(\text{Tamanho da Página em Bytes})$$
+    
+- **Regra:** Os \(k\) bits mais à direita são o deslocamento \(d\) e **permanecem inalterados**. Substitui-se apenas os bits da página \(p\) pelos bits da moldura \(f\).
+    
+- **Para que serve:** Mapear onde cada página do processo está alocada na memória RAM física.
+    
+- **Quando usar:** Exercícios numéricos de tradução de endereços virtuais para físicos em sistemas paginados.
+    
+
+---
+
+### 5. Tempo Efetivo de Acesso à Memória com TLB
+
+- **Fórmula:** $$\text{Tempo Efetivo} = h \cdot (t_{\text{TLB}} + t_{\text{RAM}}) + (1 - h) \cdot (t_{\text{TLB}} + 2 \cdot t_{\text{RAM}})$$
+- **Significado das Variáveis:**
+    - (h): taxa de acerto da TLB (_hit rate_, ex: (90% = 0,90).
+    - (t_TLB): tempo de consulta à TLB (ex: (10ns).
+    - (t_RAM): tempo de acesso à memória RAM (ex: 100ns)
+- **Para que serve:** Avaliar o ganho de desempenho obtido ao usar o cache da TLB em relação aos acessos diretos à Tabela de Páginas na RAM.
+- **Quando usar:** Questões que pedem o **tempo médio efetivo de acesso** ou a **taxa de acerto \(h\) mínima** necessária para manter o sistema dentro de um limite de tempo.
+
+---
+
+### 6. Fragmentação Interna e Tamanho Ótimo de Página
+
+- **Cálculo da Fragmentação Interna:** 
+  $$\text{Páginas Usadas} = \lceil \text{Tamanho do Processo} / \text{Tamanho da Página} \rceil$$
+$$\text{Fragmentação Interna} = (\text{Páginas Usadas} \times \text{Tamanho da Página}) - \text{Tamanho do Processo}$$(Em média, a fragmentação interna na última página de cada processo é igual a (p/2)
+    
+- **Fórmula do Tamanho Ótimo de Página:** $$p = \sqrt{2 \cdot s \cdot e}$$
+    
+- **Significado das Variáveis:**
+    
+    - \(s\): tamanho médio dos processos no sistema.
+    - \(e\): tamanho de uma entrada da Tabela de Páginas (PTE).
+    - \(p\): tamanho ótimo da página obtido ao igualar a derivada da função de custo total $(\frac{s \cdot e}{p} + \frac{p}{2})$ a zero.
+- **Para que serve:** Encontrar o ponto de equilíbrio que minimiza a soma do espaço gasto pela Tabela de Páginas e a perda por Fragmentação Interna.
+    
+- **Quando usar:** Questões teóricas ou numéricas pedindo para calcular ou demonstrar o tamanho ideal de página em um sistema.
+    
+
+---
+
+### 7. Cálculos de Entrada e Saída (E/S e DMA)
+
+- **Razão de Velocidade de Transmissão:** 
+  $$\text{Fator} = \frac{\text{Taxa do Barramento/RAM}}{\text{Taxa do Dispositivo}}$$
+- **Tempo de Espera Ociosa (E/S Programada):** 
+$$\text{Tempo Ocioso} = \frac{\text{Tamanho dos Dados}}{\text{Velocidade do Dispositivo}}$$
+
+- **Custo do Processador com Interrupções:** 
+$$\text{Tempo Gastos em Interrupções} = \text{Número de Interrupções} \times \text{Tempo por Rotina}$$
+
+- **Para que serve:** Comparar a perda de ciclos de CPU entre a E/S Programada (_polling_), E/S com Interrupção e transferência direta via DMA.
+
+- **Quando usar:** Questões numéricas de E/S que pedem o tempo de CPU desperdiçado ou a quantidade de interrupções geradas.
 
 ---

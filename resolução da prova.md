@@ -147,21 +147,21 @@ Como o conversor precisa arredondar um sinal analógico contínuo para o código
 
 #### 1. Calcular a variação total de temperatura (\(\Delta T\))
 
-- \(T_1 = 20^\circ\text{C}\)
-- \(T_2 = 150^\circ\text{C}\)
-- \(\Delta T = T_2 - T_1 = 150 - 20 = \mathbf{130^\circ\text{C}}\)
+- $\(T_1 = 20^\circ\text{C}\)$
+- $\(T_2 = 150^\circ\text{C}\)$
+- $\(\Delta T = T_2 - T_1 = 150 - 20 = \mathbf{130^\circ\text{C}}\)$
 
 #### 2. Calcular a resolução em temperatura (1 LSB)
 
 Usando a variação da escala para \(N = 6\text{ bits}\) (onde \(2^6 - 1 = 63\) níveis):
 
-\[1\text{ LSB} = \frac{T_2 - T_1}{2^N - 1} = \frac{130}{63} \approx \mathbf{2,0635^\circ\text{C}}\]
+$\[1\text{ LSB} = \frac{T_2 - T_1}{2^N - 1} = \frac{130}{63} \approx \mathbf{2,0635^\circ\text{C}}\]$
 
 _(Significa que cada mudança de 1 unidade no código do ADC representa uma variação de \(2,0635^\circ\text{C}\))._
 
 #### 3. Calcular o Erro de Quantização Inerente (\(\pm 0,5\text{ LSB}\))
 
-\[\text{Erro} = \pm 0,5 \times 1\text{ LSB} = \pm \frac{2,0635}{2} \approx \mathbf{\pm 1,03^\circ\text{C}}\]
+$\[\text{Erro} = \pm 0,5 \times 1\text{ LSB} = \pm \frac{2,0635}{2} \approx \mathbf{\pm 1,03^\circ\text{C}}\]$
 
 #### 4. Determinar a faixa de temperatura real do processo
 
@@ -174,7 +174,7 @@ Se a leitura medida pelo sistema é de **\(80^\circ\text{C}\)**, a temperatura r
 
 ### Resumo para a Resposta da Prova:
 
-> **Resposta**: Considerando o erro de quantização de \(\pm 0,5\text{ LSB}\) (que equivale a \(\pm 1,03^\circ\text{C}\)), a temperatura real do processo encontra-se na faixa de **78,97 °C a 81,03 °C** (ou aproximadamente **[79 °C ; 81 °C]**).
+> **Resposta**: Considerando o erro de quantização de \(\pm 0,5\text{ LSB}\) (que equivale a \(\pm 1,03^\circ\text{C}\)), a temperatura real do processo encontra-se na faixa de **78,97 °C a 81,03 °C** (ou aproximadamente 79 °C ; 81 °C)
 
 _(Nota: Caso seu professor considere o erro inerente máximo como \(\pm 1\text{ LSB}\) em vez de \(\pm 0,5\text{ LSB}\), o erro seria de \(\pm 2,06^\circ\text{C}\), resultando na faixa de **77,94 °C a 82,06 °C**)._
 

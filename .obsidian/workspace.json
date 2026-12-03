@@ -4,79 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "9e2eeff585a9b336",
+        "id": "c7bca9f60ce779c9",
         "type": "tabs",
         "children": [
           {
-            "id": "b382b783cf92b27c",
+            "id": "8d16a631af1bc554",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "geral/MICRO/unidade 02/DAC.md",
+                "file": "geral/Tractor Project/Sensors/General Hardware.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "DAC"
-            }
-          },
-          {
-            "id": "46fd2a874b65ba29",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/MICRO/unidade 02/Timer.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Timer"
-            }
-          },
-          {
-            "id": "f430e4e8785ee8fc",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "ADC.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ADC"
-            }
-          },
-          {
-            "id": "d24f40bdfc05f872",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Q5 - micro.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Q5 - micro"
-            }
-          },
-          {
-            "id": "92bc522b9da70551",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "resolução da prova.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "resolução da prova"
+              "title": "General Hardware"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -255,16 +200,16 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "92bc522b9da70551",
+  "active": "8d16a631af1bc554",
   "lastOpenFiles": [
-    "geral/MICRO/unidade 02/Timer.md",
+    "geral/IMG/Pasted image 20261201124309.png",
+    "geral/IMG/Pasted image 20261201083034.png",
     "Excalidraw/Q5 - micro.md",
-    "geral/MICRO/unidade 02/DAC.md",
     "ADC.md",
+    "geral/MICRO/unidade 02/Timer.md",
+    "geral/MICRO/unidade 02/DAC.md",
     "resolução da prova.md",
-    "Pasted image 20261201124309.png",
-    "Pasted image 20261201083035.png",
-    "Pasted image 20261201083034.png",
+    "geral/IMG/Pasted image 20261201083035.png",
     "geral/MICRO/unidade 02/resumo.md",
     "geral/MICRO/unidade 02/ADC.md",
     "geral/MICRO/teoria/BOOT, RESET E CLK.md",

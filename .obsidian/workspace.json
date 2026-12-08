@@ -39,14 +39,18 @@
             "id": "68d818094dd7980a",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "sla mano.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Nova aba"
+              "title": "sla mano"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -225,8 +229,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "0d29467d0c4fa61f",
+  "active": "68d818094dd7980a",
   "lastOpenFiles": [
+    "sla mano.md",
     "provas micro2.md",
     "no3.md",
     "geral/Tractor Project/Sensors/General Hardware.md",
@@ -257,7 +262,6 @@
     "geral/S.O./unidade03/Apostila_Gerenciamento_de_Memoria.html.pdf",
     "file:/home/joycinha/Músicas/TRIO_LINK/TrioLink/no3/painel-fusion/LEIA-ME.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/dasboard.md",
-    "geral/TrioLink/Nó 3 - Joyce/codigos/json.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos",
     "geral/IMG/Pasted image 20261116075036.png",
     "geral/IMG/Pasted image 20261125143758.png",

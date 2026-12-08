@@ -20,8 +20,33 @@
               "icon": "lucide-file",
               "title": "no3"
             }
+          },
+          {
+            "id": "0d29467d0c4fa61f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "provas micro2.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "provas micro2"
+            }
+          },
+          {
+            "id": "68d818094dd7980a",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nova aba"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -200,8 +225,9 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "ac773135bbeb01e7",
+  "active": "0d29467d0c4fa61f",
   "lastOpenFiles": [
+    "provas micro2.md",
     "no3.md",
     "geral/Tractor Project/Sensors/General Hardware.md",
     "geral/IMG/Pasted image 20261201124309.png",
@@ -232,7 +258,6 @@
     "file:/home/joycinha/Músicas/TRIO_LINK/TrioLink/no3/painel-fusion/LEIA-ME.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/dasboard.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos/json.md",
-    "geral/TrioLink/teste das partes do projeto.md",
     "geral/TrioLink/Nó 3 - Joyce/codigos",
     "geral/IMG/Pasted image 20261116075036.png",
     "geral/IMG/Pasted image 20261125143758.png",

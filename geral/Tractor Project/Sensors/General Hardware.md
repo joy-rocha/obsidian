@@ -87,3 +87,41 @@ _**atenção:** O GPS utiliza comunicação serial e deve ser ligado à porta **
 |DHT22|2|
 |BMP280|CS 24, SCK 26, MOSI 28, MISO 30|
 |RFID|SS 9, SCK 5, MOSI 6, MISO 7, RST 8|
+
+
+---
+# Schema
+
+Schema json, meus dados devem respeitar este modelo aqui!
+
+{
+  "dht": {
+    "temp": null,
+    "umid": null
+  },
+  "bmp": {
+    "pressao": null,
+    "temp": null
+  },
+  "gps": {
+    "lat": -23.55052,
+    "lng": -46.633308,
+    "alt_m": 760.4,
+    "speed_kmh": 12.6
+  }
+  "rfid": {
+    "uid": ""
+  }
+}
+
+
+#### Problemas:
+- rfid para do nada de ler
+- bmp não ta coletando nada e retorna null
+- o sensor bmp demora muito pra mandar algum dado
+
+#### Dashboard:
+no caso dessa dashboard eu quero que refaore e atenda aos seguintes requisitos:
+- tire esse botão de simular trator, não quero essa funcionalidade
+- na parte das mensagens recebidas quero que seja possível salvar um txt com essas informações
+- no lugar de "elevação" quero altitude que ja ta sendo enviada no json

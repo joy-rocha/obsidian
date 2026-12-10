@@ -16,14 +16,14 @@
 
 ## (Barramento SPI)
 
-|**Pino no Módulo BMP280**|**Pino no Arduino Mega (Número)**|**Onde achar na placa (fora dos círculos)**|
-|---|---|---|
-|**CSB** (ou `CS`)|**Pino Digital 24**|Barra lateral direita: **2º furo da coluna esquerda**|
-|**SCL** (ou `SCK`)|**Pino Digital 26**|Barra lateral direita: **3º furo da coluna esquerda**|
-|**SDA** (ou `SDI` / `MOSI`)|**Pino Digital 28**|Barra lateral direita: **4º furo da coluna esquerda**|
-|**SDO** (ou `MISO`)|**Pino Digital 30**|Barra lateral direita: **5º furo da coluna esquerda**|
-|**VCC**|**3.3V** _(dividido com o RFID)_|Barra `POWER` embaixo: **3º furo** (após `IOREF` e `RESET`)|
-|**GND**|**GND** _(ao lado do pino 13)_|Régua superior: **1º furo à esquerda do pino 13**|
+| **Pino no Módulo BMP280**   | **Pino no Arduino Mega (Número)** | **Onde achar na placa (fora dos círculos)**                 |
+| --------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| **CSB** (ou `CS`)           | **Pino Digital 24**               | Barra lateral direita: **2º furo da coluna esquerda**       |
+| **SCL** (ou `SCK`)          | **Pino Digital 26**               | Barra lateral direita: **3º furo da coluna esquerda**       |
+| **SDA** (ou `SDI` / `MOSI`) | **Pino Digital 28**               | Barra lateral direita: **4º furo da coluna esquerda**       |
+| **SDO** (ou `MISO`)         | **Pino Digital 30**               | Barra lateral direita: **5º furo da coluna esquerda**       |
+| **VCC**                     | **3.3V** _(dividido com o RFID)_  | Barra `POWER` embaixo: **3º furo** (após `IOREF` e `RESET`) |
+| **GND**                     | **GND** _(ao lado do pino 13)_    | Régua superior: **1º furo à esquerda do pino 13**           |
 
 _**atenção:** Como este módulo possui 6 pinos para suportar tanto I2C quanto SPI, os pinos `CSB` e `SDO` precisam ser polarizados para travar o sensor no modo **I2C** nos pinos dedicados do Mega.
 

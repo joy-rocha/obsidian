@@ -855,3 +855,9 @@ npm start #inicia o servidor
 
 ---
 
+# Se der erro quando tentar mandar arquivos faça isso
+```bash
+ssh-keygen -R 192.168.10.131 #ele deleta a ligação com o ip antiga e cria uma nova 
+scp -r ~/Documentos/git_gloria/ joyce@192.168.10.131:~/
+```
+

@@ -22,143 +22,35 @@
             }
           },
           {
-            "id": "68d818094dd7980a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "sla mano.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "sla mano"
-            }
-          },
-          {
-            "id": "df0fa622d6262303",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/TrioLink/Nó 3 - Joyce/Mão na Massa.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Mão na Massa"
-            }
-          },
-          {
-            "id": "a5c5cf4371aa483c",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/carro.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "carro"
-            }
-          },
-          {
-            "id": "60ea8a6994c6cb94",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/mesa rotatória.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "mesa rotatória"
-            }
-          },
-          {
-            "id": "56d2959810c12196",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/MICRO/unidade 02/provas micro2.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "provas micro2"
-            }
-          },
-          {
-            "id": "65d95982c1f4ff72",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/OUTROS/COMANDOS GIT.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "COMANDOS GIT"
-            }
-          },
-          {
-            "id": "7c7de3e161b83952",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/MICRO/unidade 01/provas micro1.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "provas micro1"
-            }
-          },
-          {
-            "id": "73184b26c704f29c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/MICRO/unidade 01/resolvendo questões.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "resolvendo questões"
-            }
-          },
-          {
             "id": "bf715659b4070ab8",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "geral/MICRO/unidade 01/GPIOS E ENTRADA E SAÍDA.md",
+                "file": "geral/TrioLink/Nó 3 - Joyce/estudo do no3.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "GPIOS E ENTRADA E SAÍDA"
+              "title": "estudo do no3"
             }
           },
           {
-            "id": "c0a7c7293afa081a",
+            "id": "6062145b220e088e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "geral/MICRO/unidade 01/BOOT RESET E CLK.md",
+                "file": "slide trio.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "BOOT RESET E CLK"
+              "title": "slide trio"
             }
           },
           {
-            "id": "8e271fd9b42da4b7",
+            "id": "750f1032390bbca7",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -170,23 +62,9 @@
               "icon": "lucide-file",
               "title": "INTERRUPÇÕES"
             }
-          },
-          {
-            "id": "ebc260a44ad7717f",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "geral/MICRO/unidade 01/PWM.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "PWM"
-            }
           }
         ],
-        "currentTab": 12
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -248,7 +126,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "c2eb1dba97099ac1",
@@ -365,12 +244,24 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "f7f8f733ceb7e326",
+  "active": "6062145b220e088e",
   "lastOpenFiles": [
-    "geral/MICRO/unidade 01/PWM.md",
     "geral/MICRO/unidade 01/INTERRUPÇÕES.md",
-    "geral/MICRO/unidade 01/GPIOS E ENTRADA E SAÍDA.md",
+    "slide trio.md",
+    "geral/TrioLink/Nó 3 - Joyce/estudo do no3.md",
+    "geral/MICRO/unidade 01/PWM.md",
+    "Mesa rotatória.md",
+    "geral/TrioLink/Nó 3 - Joyce/Mão na Massa.md",
     "geral/MICRO/unidade 01/BOOT RESET E CLK.md",
+    "Pasted image 20261217073443.png",
+    "PROJETO JOUIS.md",
+    "file:/home/joycinha/Músicas/TRIO_LINK/TrioLink/no3/painel-fusion/LEIA-ME.md",
+    "geral/TrioLink/Nó 3 - Joyce/Desafio.md",
+    "geral/TrioLink/Nó 3 - Joyce/Backlog nó 3.md",
+    "geral/TrioLink/projeto - NO3.md",
+    "geral/ELETRÔNICA/Protocolos de Comunicação.md",
+    "geral/MICRO/unidade 01/histórico.pdf",
+    "geral/MICRO/unidade 01/GPIOS E ENTRADA E SAÍDA.md",
     "geral/MICRO/unidade 01/resolvendo questões.md",
     "geral/MICRO/unidade 01/provas micro1.md",
     "geral/MICRO/unidade 02/DAC.md",
@@ -378,32 +269,20 @@
     "geral/MICRO/unidade 02/ADC.md",
     "geral/MICRO/unidade 02/provas micro2.md",
     "geral/MICRO/unidade 01",
-    "Mesa rotatória.md",
     "geral/IMG/Pasted image 20261211073207.png",
     "geral/OUTROS/COMANDOS GIT.md",
     "Excalidraw/carro.md",
     "geral/MICRO/unidade 02/simulado micro uni 2.md",
-    "geral/TrioLink/Nó 3 - Joyce/estudo do no3.md",
     "geral/MICRO/unidade 02/resolução da prova.md",
     "geral/IMG/Pasted image 20261210103615.png",
     "geral/IMG/Pasted image 20261209204643.png",
     "geral/IMG/Pasted image 20261209210712.png",
-    "file:/home/joycinha/Músicas/TRIO_LINK/TrioLink/no3/painel-fusion/LEIA-ME.md",
     "geral/Tractor Project/Sensors/General Hardware.md",
-    "Excalidraw/mesa rotatória.md",
     "geral/IMG/Pasted image 20261210103608.png",
-    "geral/TrioLink/Nó 3 - Joyce/Mão na Massa.md",
-    "geral/TrioLink/Nó 3 - Joyce/Desafio.md",
-    "PROJETO JOUIS.md",
     "geral/IMG/Pasted image 20261209210647.png",
     "geral/IMG/Pasted image 20261209210533.png",
     "geral/IMG/Pasted image 20261209205810.png",
     "geral/IMG/Pasted image 20261209204847.png",
-    "geral/IMG/Pasted image 20261201124309.png",
-    "Excalidraw/Q5 - micro.md",
-    "geral/MICRO/unidade 02/Timer.md",
-    "geral/MICRO/unidade 02/resumo.md",
-    "geral/MICRO/teoria/BOOT, RESET E CLK.md",
     "geral/MICRO 1",
     "geral/S.O./unidade03/Apostila_Gerenciamento_de_Memoria.html.pdf",
     "geral/TrioLink/Nó 3 - Joyce/codigos",
@@ -412,7 +291,6 @@
     "Trator",
     "geral/FÍSICA/unidade02",
     "geral/FÍSICA/unidade01",
-    "geral/OUTROS",
     "Sem título.canvas"
   ]
 }

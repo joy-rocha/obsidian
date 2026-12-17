@@ -346,6 +346,181 @@ Resumindo o funcionamento do **Nó 3** em pequenas frases diretas divididas por 
 
 ---
 
-💡 Esse conjunto garante que o Nó 3 seja uma aplicação embarcada completa: segura na rede, resiliente a falhas, imune a ruídos elétricos e altamente responsiva visualmente!
+# BSP SCREEN - CÓDIGO FLUXO E FUNÇÕES
 
-Deseja revisar algum diagrama de blocos ou passar para os testes do sistema?
+Toda a lógica e o gerenciamento do **framebuffer** do Nó 3 estão concentrados no arquivo **`BspScreen.c`**.
+
+Como o gerenciamento do framebuffer envolve a alocação de memória na RAM, o redesenho vetorial e a transmissão dos pixels para a tela física, essa responsabilidade é dividida em **quatro pontos principais dentro do `BspScreen.c`**:
+
+---
+
+### 1. Alocação e Criação do Framebuffer na RAM (`BspScreen_Run`)
+A alocação da superfície de memória de 320×240 pixels em formato RGB565 acontece na inicialização da aplicação:
+* **Função**: `BspScreen_Run()`.
+* **Trecho de código**: 
+  ```c
+  bspScreen.surface = cairo_image_surface_create(CAIRO_FORMAT_RGB16_565, 
+                                                 dSCREEN_WIDTH, dSCREEN_HEIGHT);
+  ```
+* **O que faz**: Reserva a região da memória RAM que funciona como o *framebuffer* bruto onde o motor gráfico Cairo irá pintar os quadros.
+
+---
+
+### 2. Desenho / Pincelamento no Framebuffer (`BspScreen_Render`)
+A escrita e o desenho dos elementos visuais (fundo, botões, textos e leituras telemétricas) sobre a superfície da RAM ocorrem no redesenho:
+* **Função**: `BspScreen_Render()`.
+* **Trecho de código**:
+  ```c
+  cairo_t *cr = cairo_create(bspScreen.surface);
+  ```
+* **O que faz**: Abre o contexto do Cairo apontado para a superfície em RAM e aciona os métodos de desenho (`BspScreen_DrawMenu`, `BspScreen_DrawMpu`, `BspScreen_DrawBmp`).
+
+---
+
+### 3. Leitura e Envio do Framebuffer ao Display (`BspScreen_PanelFlush`)
+A função que lê a matriz do framebuffer e envia os bytes correspondentes para o display físico (aplicando o filtro de retângulo sujo/diferencial) é a:
+* **Função**: `BspScreen_PanelFlush()`.
+* **Trecho de código**:
+  ```c
+  cairo_surface_flush(bspScreen.surface);
+  data = cairo_image_surface_get_data(bspScreen.surface);
+  ```
+* **O que faz**: Extrai o ponteiro de dados brutos (`data`) do framebuffer em RAM, compara pixel a pixel com a matriz do quadro anterior (`previousFrame`) e dispara via barramento paralelo apenas a região que sofreu alteração.
+
+---
+
+### 4. Estrutura de Armazenamento (`bspScreen`)
+
+A variável que guarda os ponteiros da superfície e a cópia do quadro anterior fica no topo de **`BspScreen.c`**:
+* **Estrutura estática**:
+  ```c
+  static struct {
+      cairo_surface_t *surface;
+      uint16_t previousFrame[dSCREEN_HEIGHT][dSCREEN_WIDTH];
+      ...
+  } bspScreen;
+  ```
+
+---
+
+# FRAMEBUFFER - VEJA ISSO
+
+A função **`BspScreen_PanelFlush()`** é o coração da otimização gráfica do Nó 3. O objetivo principal dela é **comparar a imagem nova pintada pelo Cairo na RAM com a imagem anterior** e transmitir via barramento paralelo **apenas o retângulo de pixels que sofreu alteração**.
+
+Vamos analisar a função completa linha por linha, dividida em 4 etapas lógicas:
+
+---
+
+### 1. Declaração de Variáveis e Limites do Retângulo
+
+```c
+static void BspScreen_PanelFlush(void) { 
+    const uint8_t *data; 
+    const uint16_t *row; 
+    int stride; 
+    uint16_t x; 
+    uint16_t y; 
+    uint16_t minX = dSCREEN_WIDTH;   // Inicializa com o valor máximo (320)
+    uint16_t minY = dSCREEN_HEIGHT;  // Inicializa com o valor máximo (240)
+    uint16_t maxX = 0;               // Inicializa com o valor mínimo (0)
+    uint16_t maxY = 0;               // Inicializa com o valor mínimo (0)
+    bool hasChange = false;          // Flag para saber se houve alguma mudança
+```
+
+* **`data` e `row`**: Ponteiros para navegar na memória de imagem da RAM byte a byte e pixel a pixel (16 bits por pixel).
+* **`stride`**: A largura em bytes de uma linha inteira na memória RAM.
+* **`minX, minY, maxX, maxY`**: Variáveis que guardam as coordenadas da área alterada (*bounding box*). Inicializadas de forma invertida para ir encolhendo/expandindo conforme encontrarmos diferenças.
+* **`hasChange`**: Flag booleana que começa como `false` e indica se a tela mudou.
+
+---
+
+### 2. Leitura da Superfície Cairo na RAM
+
+```c
+    cairo_surface_flush(bspScreen.surface); 
+    data = cairo_image_surface_get_data(bspScreen.surface); 
+    stride = cairo_image_surface_get_stride(bspScreen.surface);
+```
+
+* **`cairo_surface_flush(...)`**: Força o motor gráfico Cairo a finalizar todos os desenhos vetoriais pendentes e descarregar o resultado bruto na memória RAM.
+* **`cairo_image_surface_get_data(...)`**: Pega o ponteiro de memória (`data`) para o início do buffer de pixels na RAM.
+* **`cairo_image_surface_get_stride(...)`**: Pega o tamanho real em bytes por linha da imagem (necessário para calcular a posição exata de cada linha de pixels).
+
+---
+
+### 3. Comparação Pixel a Pixel (Varredura de Mudanças)
+
+```c
+    for(y = 0; y < dSCREEN_HEIGHT; y++) { 
+        row = (const uint16_t *)(data + ((size_t)y * (size_t)stride));
+        for(x = 0; x < dSCREEN_WIDTH; x++)
+        {
+            if((bspScreen.frameValid == false) || (row[x] != bspScreen.previousFrame[y][x]))
+            {
+                hasChange = true;
+                minX = (x < minX) ? x : minX;
+                maxX = (x > maxX) ? x : maxX;
+                minY = (y < minY) ? y : minY;
+                maxY = (y > maxY) ? y : maxY;
+            }
+        }
+    }
+
+    if(hasChange == false) { return; }
+```
+
+* **Loop `y` e `x`**: Varre os 320×240 pixels (todos os 76.800 pixels) da superfície.
+* **`row = ...`**: Calcula o endereço inicial da linha `y` atual.
+* **`if(...)`**: Testa duas coisas:
+  1. `bspScreen.frameValid == false`: Se for o primeiro quadro após ligar, aceita tudo.
+  2. `row[x] != bspScreen.previousFrame[y][x]`: Compara a cor do pixel novo (`row[x]`) com a cor que foi gravada no quadro anterior (`previousFrame[y][x]`).
+* **Cálculo da *Bounding Box***: Se encontrou diferença, ajusta as coordenadas `minX`, `maxX`, `minY` e `maxY` para abranger aquele pixel alterado.
+* **`if(hasChange == false) return;`**: **Atalho de Desempenho!** Se nenhum pixel mudou desde a última renderização (ex: menu parado), a função encerra aqui imediatamente, poupando o processador e o barramento.
+
+---
+
+### 4. Configuração da Janela e Transmissão dos Bytes para a Tela Física
+
+```c
+    BspScreen_PanelSetWindow(minX, minY, maxX, maxY);
+    (void)BspGpio_Write(eBSP_GPIO_LCD_RS, true); 
+    (void)BspGpio_Write(eBSP_GPIO_LCD_CS, false);
+```
+
+* **`BspScreen_PanelSetWindow(...)`**: Envia os comandos SPI/paralelo ao controlador ILI9341 dizendo: *"Prepare-se para receber dados apenas da coluna `minX` até `maxX` e da linha `minY` até `maxY`"*.
+* **`BspGpio_Write(eBSP_GPIO_LCD_RS, true)`**: Seta o pino **RS/DC** em Nível Alto (`HIGH`), avisando o controlador da tela que os próximos bytes são **dados de cor** (e não comandos).
+* **`BspGpio_Write(eBSP_GPIO_LCD_CS, false)`**: Baixa o pino **CS** (`Chip Select`), ativando a comunicação com o display.
+
+```c
+    for(y = minY; y <= maxY; y++) { 
+        row = (const uint16_t *)(data + ((size_t)y * (size_t)stride));
+        for(x = minX; x <= maxX; x++)
+        {
+            BspScreen_PanelWriteByte((uint8_t)(row[x] >> dBYTE_SHIFT));
+            BspScreen_PanelWriteByte((uint8_t)(row[x] & dBYTE_MASK));
+            bspScreen.previousFrame[y][x] = row[x];
+        }
+    }
+
+    (void)BspGpio_Write(eBSP_GPIO_LCD_CS, true); 
+    bspScreen.frameValid = true; 
+}
+```
+
+* **Loop `y` (de `minY` a `maxY`) e `x` (de `minX` a `maxX`)**: Percorre **apenas** os pixels contidos dentro do retângulo que mudou.
+* **`BspScreen_PanelWriteByte((uint8_t)(row[x] >> dBYTE_SHIFT))`**: Extrai e envia pelo barramento paralelo de 8 bits o **byte mais significativo (MSB)** da cor RGB565 (16 bits).
+* **`BspScreen_PanelWriteByte((uint8_t)(row[x] & dBYTE_MASK))`**: Extrai e envia o **byte menos significativo (LSB)** da cor RGB565.
+* **`bspScreen.previousFrame[y][x] = row[x]`**: Atualiza a matriz de histórico `previousFrame` com a nova cor para que ela esteja pronta para a próxima comparação.
+* **`BspGpio_Write(eBSP_GPIO_LCD_CS, true)`**: Sobe o pino **CS** (`HIGH`), desativando o display.
+* **`bspScreen.frameValid = true`**: Marca a flag da estrutura indicando que o quadro gravado na memória é válido.
+
+---
+
+💡 **Resumo do Fluxo:**
+1. A função pega o ponteiro da RAM do Cairo.
+2. Compara com a matriz do quadro anterior.
+3. Se nada mudou, **sai na hora**.
+4. Se mudou, descobre o retângulo mínimo afetado, configura o display ILI9341 para essa janela e envia os 2 bytes de cada pixel modificado, atualizando a cópia anterior na RAM.
+
+---
+

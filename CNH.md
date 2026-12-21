@@ -11,8 +11,9 @@ Locais - 30 $Km/h$
 -> _TRACOL_
 
 ### VIAS RURAIS
-Rodovias
-Estradas
+Rodovias dupla - 110 $Km/h$
+Rodovias simples - 100 $Km/h$
+Estradas - 60 $Km/h$
 
 ### Exceder a velocidade em X é infração:
 até 20% - Média
@@ -26,6 +27,7 @@ perdemos ela se cometer uma infração de natureza grave, gravíssima ou 2 médi
 - **Se recusar ao fazer o teste do bafômetro é uma multa gravíssima**
 - **Pode andar com a CNH vencida até 30 dias**
 - **a preferencia em uma rotatória é de quem ja ta em circulação**
+- **O sistema de arrefecimento serve para resfriar o motor**
 
 ==🟡LINHA CONTÍNUA== NÃO pode ultrapassar
 ==🟡LINHA SECCIONADA== pode ultrapassar 
@@ -72,13 +74,30 @@ regulamentação - proibições, obrigações e restrições (vermelhas e branco
 - DNIT
 - PRF
 
-
 ### Medidas Administrativas: R - T
 
+**TERMOS IMPORTANTES**
+- **Suspensão** é a perda temporária do direito de dirigir
+- **Cassação** é a perda definitiva da habilitação
+- **Retenção** é a imobilização temporária do veículo para regularização. 
+
+# Cores das placas
+
+- **Vermelha (regulamentação):** regras obrigatórias, proibições e restrições — desrespeitar costuma gerar multa (ex.: _Pare_, velocidade máxima, proibido estacionar).
+
+- **Amarela (advertência):** alerta para riscos ou mudanças na via (ex.: curvas acentuadas, lombadas, cruzamentos), sem caráter de proibição direta.
+
+- **Laranja (sinalização temporária):** eventos temporários, como obras, desvios ou movimentação de máquinas.
+
+- **Verde (indicação de destino/orientação):** rotas, saídas, direções e distâncias para cidades ou rodovias.
+
+- **Azul (serviços auxiliares e posicionamento):** apoio ao trajeto, como hospitais, postos, restaurantes, oficinas e referências de localização.
+
+- **Marrom (atrativos turísticos):** pontos turísticos, culturais, históricos ou de lazer.
+
+- **Branca (educativa ou complementar):** orientações de boa conduta e mensagens complementares (muitas vezes com letras pretas).
+
+![[Pasted image 20261221121624.png]]
 
 
-
-
-
-
-
+#### Macete Universal: pontos na carteira "Começa em 40 e tira 10 por gravíssima"
